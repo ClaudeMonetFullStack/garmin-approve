@@ -53,6 +53,13 @@ async def await_decision(
     return DecisionResponse(decision=decision)
 
 
+@app.delete("/request/{request_id}")
+async def cancel_request(request_id: str, _: None = Depends(verify_api_key)):
+    """Cancel a pending request (hook exited without a watch decision)."""
+    store.cleanup(request_id)
+    return {"status": "cancelled"}
+
+
 @app.post("/decision/{request_id}", response_model=DecisionResponse)
 async def set_decision(
     request_id: str,

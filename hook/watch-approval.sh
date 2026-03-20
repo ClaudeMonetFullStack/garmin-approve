@@ -29,6 +29,18 @@ if [[ -z "$API_KEY" ]]; then
     exit 0
 fi
 
+# Cleanup function — cancel the server-side request on exit so the watch
+# doesn't keep showing a stale prompt that was already handled locally.
+REQUEST_ID=""
+cleanup() {
+    if [[ -n "$REQUEST_ID" ]]; then
+        curl -sf --max-time 2 -X DELETE \
+            "$SERVER/request/$REQUEST_ID" \
+            -H "X-API-Key: $API_KEY" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+
 # Read hook input from stdin
 INPUT=$(cat)
 

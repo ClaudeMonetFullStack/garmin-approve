@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy to strings.xml and fill in your values (strings.xml is gitignored) -->
+<strings>
+    <string id="AppName">GarminApprove</string>
+    <string id="ServerUrl">https://http://localhost:8765.trycloudflare.com</string>
+    <string id="ApiKey">your-api-key-here</string>
+</strings>

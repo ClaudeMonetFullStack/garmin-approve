@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Garmin
+watch/bin/
+watch/resources/strings/strings.xml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
